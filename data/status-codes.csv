@@ -48,10 +48,8 @@ code,description,class,class_name,status,reference
 424,Failed Dependency,4xx,Client error,assigned,[RFC 4918]
 425,Too Early,4xx,Client error,assigned,[RFC 8470]
 426,Upgrade Required,4xx,Client error,assigned,"[RFC 9110, Section 15.5.22]"
-427,Unassigned,4xx,Client error,assigned,
 428,Precondition Required,4xx,Client error,assigned,[RFC 6585]
 429,Too Many Requests,4xx,Client error,assigned,[RFC 6585]
-430,Unassigned,4xx,Client error,assigned,
 431,Request Header Fields Too Large,4xx,Client error,assigned,[RFC 6585]
 451,Unavailable For Legal Reasons,4xx,Client error,assigned,[RFC 7725]
 500,Internal Server Error,5xx,Server error,assigned,"[RFC 9110, Section 15.6.1]"
@@ -63,6 +61,5 @@ code,description,class,class_name,status,reference
 506,Variant Also Negotiates,5xx,Server error,assigned,[RFC 2295]
 507,Insufficient Storage,5xx,Server error,assigned,[RFC 4918]
 508,Loop Detected,5xx,Server error,assigned,[RFC 5842]
-509,Unassigned,5xx,Server error,assigned,
 510,Not Extended (OBSOLETED),5xx,Server error,assigned,[RFC 2774]; [Status change of HTTP experiments to Historic]
 511,Network Authentication Required,5xx,Server error,assigned,[RFC 6585]

@@ -1,4 +1,4 @@
-Nearly half of the HTTP status codes in use are client errors. Of the 65 codes registered with IANA, the internet's registry, 30 are in the 4xx class, from 400 Bad Request and 404 Not Found to 451 Unavailable For Legal Reasons; 12 are server errors (5xx), 10 success codes (2xx), 8 redirects (3xx) and 5 informational (1xx). This dataset lists every registered HTTP status code and request method, with the specification that defines it.
+Nearly half of the HTTP status codes in use are client errors. Of the 62 codes in use in the registry kept by IANA, the internet's numbers authority, 28 are in the 4xx class, from 400 Bad Request and 404 Not Found to 451 Unavailable For Legal Reasons; 11 are server errors (5xx), 10 success codes (2xx), 8 redirects (3xx) and 5 informational (1xx). This dataset lists every registered HTTP status code and request method, with the specification that defines it.
 
 ## What stands out
 
@@ -8,7 +8,7 @@ Nearly half of the HTTP status codes in use are client errors. Of the 65 codes r
 
 ## Data
 
-- `data/status-codes.csv`: one row per registered status code: the code, its reason phrase, class, whether it is assigned, temporary or unused, and the defining specification. Unassigned ranges are left out.
+- `data/status-codes.csv`: one row per registered status code: the code, its reason phrase, class, whether it is assigned, temporary or unused, and the defining specification. Unassigned codes are left out.
 - `data/methods.csv`: one row per registered request method: name, whether it is safe and idempotent, and the defining specification.
 
 "Safe" methods are read-only by definition; "idempotent" ones can be repeated with the same effect as one request. A temporary registration (such as 104 Upload Resumption Supported) has an expiry date in the registry and may be withdrawn. Codes that servers use but are not registered (such as 499 or 520) are not included.

@@ -26,9 +26,10 @@ def main():
     codes = []
     for r in fetch(STATUS):
         v, desc = r["Value"].strip(), " ".join(r["Description"].split())
-        if not v.isdigit():
-            assert re.fullmatch(r"\d+-\d+", v) and desc == "Unassigned", r
+        if desc == "Unassigned":  # ranges such as 105-199, and a few single codes
+            assert v.isdigit() or re.fullmatch(r"\d+-\d+", v), r
             continue
+        assert v.isdigit(), r
         status = "unused" if desc == "(Unused)" else "temporary" if "TEMPORARY" in desc else "assigned"
         name = re.sub(r"\s*\(TEMPORARY.*\)$", "", desc) if status == "temporary" else desc
         codes.append([int(v), name, f"{v[0]}xx", CLASSES[v[0]], status, " ".join(r["Reference"].split())])
