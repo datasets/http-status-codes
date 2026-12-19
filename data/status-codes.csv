@@ -1,0 +1,68 @@
+code,description,class,class_name,status,reference
+100,Continue,1xx,Informational,assigned,"[RFC 9110, Section 15.2.1]"
+101,Switching Protocols,1xx,Informational,assigned,"[RFC 9110, Section 15.2.2]"
+102,Processing,1xx,Informational,assigned,[RFC 2518]
+103,Early Hints,1xx,Informational,assigned,[RFC 8297]
+104,Upload Resumption Supported,1xx,Informational,temporary,[draft-ietf-httpbis-resumable-upload-05]
+200,OK,2xx,Successful,assigned,"[RFC 9110, Section 15.3.1]"
+201,Created,2xx,Successful,assigned,"[RFC 9110, Section 15.3.2]"
+202,Accepted,2xx,Successful,assigned,"[RFC 9110, Section 15.3.3]"
+203,Non-Authoritative Information,2xx,Successful,assigned,"[RFC 9110, Section 15.3.4]"
+204,No Content,2xx,Successful,assigned,"[RFC 9110, Section 15.3.5]"
+205,Reset Content,2xx,Successful,assigned,"[RFC 9110, Section 15.3.6]"
+206,Partial Content,2xx,Successful,assigned,"[RFC 9110, Section 15.3.7]"
+207,Multi-Status,2xx,Successful,assigned,[RFC 4918]
+208,Already Reported,2xx,Successful,assigned,[RFC 5842]
+226,IM Used,2xx,Successful,assigned,[RFC 3229]
+300,Multiple Choices,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.1]"
+301,Moved Permanently,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.2]"
+302,Found,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.3]"
+303,See Other,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.4]"
+304,Not Modified,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.5]"
+305,Use Proxy,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.6]"
+306,(Unused),3xx,Redirection,unused,"[RFC 9110, Section 15.4.7]"
+307,Temporary Redirect,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.8]"
+308,Permanent Redirect,3xx,Redirection,assigned,"[RFC 9110, Section 15.4.9]"
+400,Bad Request,4xx,Client error,assigned,"[RFC 9110, Section 15.5.1]"
+401,Unauthorized,4xx,Client error,assigned,"[RFC 9110, Section 15.5.2]"
+402,Payment Required,4xx,Client error,assigned,"[RFC 9110, Section 15.5.3]"
+403,Forbidden,4xx,Client error,assigned,"[RFC 9110, Section 15.5.4]"
+404,Not Found,4xx,Client error,assigned,"[RFC 9110, Section 15.5.5]"
+405,Method Not Allowed,4xx,Client error,assigned,"[RFC 9110, Section 15.5.6]"
+406,Not Acceptable,4xx,Client error,assigned,"[RFC 9110, Section 15.5.7]"
+407,Proxy Authentication Required,4xx,Client error,assigned,"[RFC 9110, Section 15.5.8]"
+408,Request Timeout,4xx,Client error,assigned,"[RFC 9110, Section 15.5.9]"
+409,Conflict,4xx,Client error,assigned,"[RFC 9110, Section 15.5.10]"
+410,Gone,4xx,Client error,assigned,"[RFC 9110, Section 15.5.11]"
+411,Length Required,4xx,Client error,assigned,"[RFC 9110, Section 15.5.12]"
+412,Precondition Failed,4xx,Client error,assigned,"[RFC 9110, Section 15.5.13]"
+413,Content Too Large,4xx,Client error,assigned,"[RFC 9110, Section 15.5.14]"
+414,URI Too Long,4xx,Client error,assigned,"[RFC 9110, Section 15.5.15]"
+415,Unsupported Media Type,4xx,Client error,assigned,"[RFC 9110, Section 15.5.16]"
+416,Range Not Satisfiable,4xx,Client error,assigned,"[RFC 9110, Section 15.5.17]"
+417,Expectation Failed,4xx,Client error,assigned,"[RFC 9110, Section 15.5.18]"
+418,(Unused),4xx,Client error,unused,"[RFC 9110, Section 15.5.19]"
+421,Misdirected Request,4xx,Client error,assigned,"[RFC 9110, Section 15.5.20]"
+422,Unprocessable Content,4xx,Client error,assigned,"[RFC 9110, Section 15.5.21]"
+423,Locked,4xx,Client error,assigned,[RFC 4918]
+424,Failed Dependency,4xx,Client error,assigned,[RFC 4918]
+425,Too Early,4xx,Client error,assigned,[RFC 8470]
+426,Upgrade Required,4xx,Client error,assigned,"[RFC 9110, Section 15.5.22]"
+427,Unassigned,4xx,Client error,assigned,
+428,Precondition Required,4xx,Client error,assigned,[RFC 6585]
+429,Too Many Requests,4xx,Client error,assigned,[RFC 6585]
+430,Unassigned,4xx,Client error,assigned,
+431,Request Header Fields Too Large,4xx,Client error,assigned,[RFC 6585]
+451,Unavailable For Legal Reasons,4xx,Client error,assigned,[RFC 7725]
+500,Internal Server Error,5xx,Server error,assigned,"[RFC 9110, Section 15.6.1]"
+501,Not Implemented,5xx,Server error,assigned,"[RFC 9110, Section 15.6.2]"
+502,Bad Gateway,5xx,Server error,assigned,"[RFC 9110, Section 15.6.3]"
+503,Service Unavailable,5xx,Server error,assigned,"[RFC 9110, Section 15.6.4]"
+504,Gateway Timeout,5xx,Server error,assigned,"[RFC 9110, Section 15.6.5]"
+505,HTTP Version Not Supported,5xx,Server error,assigned,"[RFC 9110, Section 15.6.6]"
+506,Variant Also Negotiates,5xx,Server error,assigned,[RFC 2295]
+507,Insufficient Storage,5xx,Server error,assigned,[RFC 4918]
+508,Loop Detected,5xx,Server error,assigned,[RFC 5842]
+509,Unassigned,5xx,Server error,assigned,
+510,Not Extended (OBSOLETED),5xx,Server error,assigned,[RFC 2774]; [Status change of HTTP experiments to Historic]
+511,Network Authentication Required,5xx,Server error,assigned,[RFC 6585]

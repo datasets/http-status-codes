@@ -1,0 +1,181 @@
+{
+  "name": "http-status-codes",
+  "title": "HTTP Status Codes and Methods (IANA Registries)",
+  "description": "Every HTTP status code and request method registered with IANA: 65 status codes in use, from 100 Continue to 511 Network Authentication Required, nearly half of them client errors (4xx), and 41 methods from GET to SEARCH, with whether each method is safe and idempotent and the RFC that defines it. Updated weekly.",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "CC0 1.0: IANA and the IETF dedicate the protocol registries to the public domain (iana.org/help/licensing-terms)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IANA, Hypertext Transfer Protocol (HTTP) Status Code Registry",
+      "path": "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+    },
+    {
+      "title": "IANA, Hypertext Transfer Protocol (HTTP) Method Registry",
+      "path": "https://www.iana.org/assignments/http-methods/http-methods.xhtml"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "status-codes",
+      "path": "data/status-codes.csv",
+      "title": "Registered HTTP status codes",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "integer",
+            "description": "Three-digit HTTP status code."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Reason phrase, as registered (e.g. Not Found)."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "Class: 1xx to 5xx."
+          },
+          {
+            "name": "class_name",
+            "type": "string",
+            "description": "Class name: Informational, Successful, Redirection, Client error or Server error."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "assigned, temporary (a provisional registration with an expiry date) or unused (reserved, such as 306 and 418)."
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "Specification that defines the code (RFC or draft, with section)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "methods",
+      "path": "data/methods.csv",
+      "title": "Registered HTTP request methods",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "method"
+        ],
+        "fields": [
+          {
+            "name": "method",
+            "type": "string",
+            "description": "Method name (e.g. GET, POST)."
+          },
+          {
+            "name": "safe",
+            "type": "string",
+            "description": "yes if the method is safe (read-only by definition)."
+          },
+          {
+            "name": "idempotent",
+            "type": "string",
+            "description": "yes if repeating the request has the same effect as making it once."
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "Specification that defines the method."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "classes",
+      "title": "Nearly half of the 65 HTTP status codes in use are client errors",
+      "description": "Registered HTTP status codes in use (assigned or temporary) by class, IANA registry.",
+      "resources": [
+        "status-codes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 260,
+        "transform": [
+          {
+            "filter": "datum.status != 'unused'"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "class",
+              "class_name"
+            ]
+          },
+          {
+            "calculate": "datum.class + ' ' + datum.class_name",
+            "as": "label"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "label",
+            "type": "nominal",
+            "sort": [
+              "1xx Informational",
+              "2xx Successful",
+              "3xx Redirection",
+              "4xx Client error",
+              "5xx Server error"
+            ],
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Status codes in use"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "label",
+              "title": "Class"
+            },
+            {
+              "field": "n",
+              "title": "Codes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
