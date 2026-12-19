@@ -1,7 +1,7 @@
 {
   "name": "http-status-codes",
   "title": "HTTP Status Codes and Methods (IANA Registries)",
-  "description": "Every HTTP status code and request method registered with IANA: 62 status codes in use, from 100 Continue to 511 Network Authentication Required, nearly half of them client errors (4xx), and 41 method registry entries from GET to SEARCH, with whether each method is safe and idempotent and the RFC that defines it. Updated weekly.",
+  "description": "Nearly half of the 62 HTTP status codes in use are client errors (4xx). Every status code and request method registered with IANA, from 100 Continue to 511 Network Authentication Required, and 41 method registry entries from GET to SEARCH, with whether each method is safe and idempotent and the RFC that defines it. Updated weekly.",
   "licenses": [
     {
       "name": "CC0-1.0",
